@@ -1,0 +1,21 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your MTD Ready order</title><meta name="description" content="Order page for the MTD Ready content pack."><link rel="canonical" href="https://jackgreeves181-oss.github.io/mtd-ready/order.html"><link rel="icon" href="logo.svg" type="image/svg+xml"><meta property="og:site_name" content="MTD Ready"><meta property="og:title" content="Your MTD Ready order"><meta property="og:description" content="Order page for the MTD Ready content pack."><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head><body><header><a class="brand" href="index.html"><img src="logo.svg" alt="" width="36" height="36"><span><b>MTD Ready</b><small>Making Tax Digital, in plain English</small></span></a><nav><a href="do-i-need-mtd.html">Do I need it?</a> <a href="mtd-sign-up.html">Sign up</a> <a href="mtd-software.html">Software</a> <a href="mtd-for-landlords.html">Landlords</a> <a href="mtd-deadlines.html">Deadlines</a> <a href="mtd-checklist.html">Checklist</a> <a href="for-practices.html">For accountants</a></nav></header><main><h1>Thank you for your order</h1>
+<div class="box" id="status"><p>Checking your order…</p></div>
+<p><strong>Bookmark this page.</strong> Your personalised pack (Word and HTML files) will appear here within 2 working days. Your card receipt comes from Stripe.</p>
+<p>Want changes after you've read it? You get one revision round free, and a full refund within 14 days of delivery if you decide not to use it.</p>
+<script>
+(async () => {
+  const el = document.getElementById('status');
+  const sid = new URLSearchParams(location.search).get('session_id') || '';
+  if (!/^cs_[A-Za-z0-9_]+$/.test(sid)) { el.innerHTML = '<p>This page needs the link from your checkout. If you lost it, reply to our email with your receipt number.</p>'; return; }
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sid));
+  const h = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+  const url = 'orders/' + h + '/';
+  try {
+    const r = await fetch(url + 'index.html', {cache: 'no-store'});
+    if (r.ok) { location.replace(url); return; }
+  } catch (e) {}
+  el.innerHTML = '<p><strong>Your pack is being prepared.</strong> Come back to this page within 2 working days; it will update automatically.</p><p style="font-size:14px">Order reference: ' + h + '</p>';
+})();
+</script>
+</main><footer><p><strong>Disclosure:</strong> some links on this site may be affiliate links. If you sign up through one we may earn a commission, at no extra cost to you. It never changes what we recommend, and we always list free options too.</p><p>This is general information, not tax advice. Always check <a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax">GOV.UK</a> or speak to an accountant about your own situation. Last reviewed: 3 December 2026.</p><p>MTD Ready is independent and not affiliated with HMRC. <a href="about.html">About us and how we check our guides</a>.</p></footer>
+</body></html>
